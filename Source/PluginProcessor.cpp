@@ -73,5 +73,9 @@ void TitGainProcessor::processBlock (juce::AudioBuffer<float>& b, juce::MidiBuff
 
 juce::AudioProcessorEditor* TitGainProcessor::createEditor() { return new TitGainEditor (*this); }
 void TitGainProcessor::getStateInformation (juce::MemoryBlock& d) { if (auto x = apvts.copyState().createXml()) copyXmlToBinary (*x, d); }
-void TitGainProcessor::setStateInformation (const void* d, int s) { if (auto x = getXmlFromBinary (d, s)) apvts.replaceState (juce::ValueTree::fromXml (*x)); }
+void TitGainProcessor::setStateInformation (const void* d, int s)
+{
+    if (auto x = getXmlFromBinary (d, s)) apvts.replaceState (juce::ValueTree::fromXml (*x));
+    if (auto* pr = apvts.getParameter ("listen")) pr->setValue (0.f);   // Listen arranca SIEMPRE apagado al abrir un proyecto: asi nunca se exporta por olvido con una sola parte de la senal
+}
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter() { return new TitGainProcessor(); }
