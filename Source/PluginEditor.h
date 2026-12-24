@@ -41,7 +41,8 @@ private:
     // el fondo se dibuja aparte, cubriendo toda la ventana, asi que ni se mueve ni se deforma
     struct Content : juce::Component { std::function<void (juce::Graphics&)> onPaint; void paint (juce::Graphics& g) override { if (onPaint) onPaint (g); } } content;
     void paintContent (juce::Graphics&);
-    void timerCallback() override { content.repaint (meterArea.expanded (4)); }
+    void timerCallback() override;
+    juce::Image bgScaled;   // fondo ya escalado al tamano de la ventana: se rehace solo al redimensionar
     float inShown = -60.f, outShown = -60.f; juce::Rectangle<int> meterArea;
     struct Knob { juce::Slider s; juce::Label l; std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> a; };
     void addKnob (Knob&, const char* id, const char* text);

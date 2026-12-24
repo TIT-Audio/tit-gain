@@ -78,14 +78,29 @@ void TitGainEditor::resized()
     for (auto* b : { &lMid, &lSide, &lL, &lR }) { b->setBounds (l.removeFromLeft (w).reduced (0, 4)); l.removeFromLeft (10); }
 }
 
+void TitGainEditor::timerCallback()
+{   // 30 fps como maximo, y solo se repinta si algun medidor se ha movido de verdad (en reposo no gasta CPU)
+    const float in = juce::Decibels::gainToDecibels (proc.inPeak.load(), -60.f), out = juce::Decibels::gainToDecibels (proc.outPeak.load(), -60.f);
+    const float oi = inShown, oo = outShown;
+    inShown += (in > inShown ? 0.6f : 0.08f) * (in - inShown); outShown += (out > outShown ? 0.6f : 0.08f) * (out - outShown);
+    if (std::abs (inShown - oi) > 0.02f || std::abs (outShown - oo) > 0.02f) content.repaint (meterArea.expanded (4));
+}
+
 void TitGainEditor::paint (juce::Graphics& g)
 {
     g.fillAll (juce::Colours::black);
     if (bg.isValid())
-    {   // la imagen cubre toda la ventana sin deformarse (se recorta lo que sobra, centrado), igual que en los otros plugins
-        const int W = getWidth(), H = getHeight(), iw = bg.getWidth(), ih = bg.getHeight();
-        const double sc = juce::jmax ((double) W / iw, (double) H / ih); const int sw = juce::jmin (iw, (int) std::ceil (W / sc)), sh = juce::jmin (ih, (int) std::ceil (H / sc));
-        g.drawImage (bg, 0, 0, W, H, (iw - sw) / 2, (ih - sh) / 2, sw, sh);
+    {   // la imagen cubre toda la ventana sin deformarse (se recorta lo que sobra, centrado); se escala una sola vez por tamano
+        const int W = getWidth(), H = getHeight();
+        if (bgScaled.getWidth() != W || bgScaled.getHeight() != H)
+        {
+            const int iw = bg.getWidth(), ih = bg.getHeight();
+            const double sc = juce::jmax ((double) W / iw, (double) H / ih); const int sw = juce::jmin (iw, (int) std::ceil (W / sc)), sh = juce::jmin (ih, (int) std::ceil (H / sc));
+            bgScaled = juce::Image (juce::Image::RGB, W, H, false);
+            juce::Graphics gg (bgScaled); gg.setImageResamplingQuality (juce::Graphics::highResamplingQuality);
+            gg.drawImage (bg, 0, 0, W, H, (iw - sw) / 2, (ih - sh) / 2, sw, sh);
+        }
+        g.drawImageAt (bgScaled, 0, 0);
     }
 }
 
@@ -100,8 +115,6 @@ void TitGainEditor::paintContent (juce::Graphics& g)
     g.setColour (juce::Colours::white); g.setFont (juce::FontOptions (24.f, juce::Font::bold)); g.drawText ("TIT GAIN", 28, 10, 200, 32, juce::Justification::centredLeft);
     g.setColour (juce::Colours::white.withAlpha (0.7f)); g.setFont (juce::FontOptions (13.f)); g.drawText ("Gain", 140, 14, 200, 32, juce::Justification::centredLeft);
     {   // medidores de pico IN y OUT (para ajustar niveles antes o despues de otro plugin)
-        const float in = juce::Decibels::gainToDecibels (proc.inPeak.load(), -60.f), out = juce::Decibels::gainToDecibels (proc.outPeak.load(), -60.f);
-        inShown += (in > inShown ? 0.6f : 0.08f) * (in - inShown); outShown += (out > outShown ? 0.6f : 0.08f) * (out - outShown);
         const auto m = meterArea.toFloat();
         g.setColour (juce::Colours::black.withAlpha (0.32f)); g.fillRoundedRectangle (m, 10.f);
         g.setColour (kPink.withAlpha (0.6f)); g.drawRoundedRectangle (m.reduced (0.5f), 10.f, 1.2f);
