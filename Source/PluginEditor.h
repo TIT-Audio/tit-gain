@@ -11,12 +11,12 @@ public:
         const float d = juce::jmin (b.getWidth(), b.getHeight()); b = b.withSizeKeepingCentre (d, d);
         const float cx = b.getCentreX(), cy = b.getCentreY(), r = d * 0.5f, th = juce::jmax (5.f, d * 0.09f), ar = r - th * 0.5f, ang = a0 + pos * (a1 - a0);
         juce::Path track; track.addCentredArc (cx, cy, ar, ar, 0.f, a0, a1, true);
-        g.setColour (juce::Colour (0xff2c2c38)); g.strokePath (track, juce::PathStrokeType (th, juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
+        g.setColour (juce::Colour (0x552c2c38)); g.strokePath (track, juce::PathStrokeType (th, juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
         juce::Path val; val.addCentredArc (cx, cy, ar, ar, 0.f, a0, ang, true);
         g.setColour (juce::Colour (0xffff2fb0)); g.strokePath (val, juce::PathStrokeType (th, juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
         const float br = ar - th - 3.f;
-        g.setColour (juce::Colour (0xf0101016)); g.fillEllipse (cx - br, cy - br, br * 2.f, br * 2.f);
-        g.setColour (juce::Colour (0x55ffffff)); g.drawEllipse (cx - br, cy - br, br * 2.f, br * 2.f, 1.2f);
+        g.setColour (juce::Colour (0x40101016)); g.fillEllipse (cx - br, cy - br, br * 2.f, br * 2.f);   // cuerpo muy transparente: se ve el fondo
+        g.setColour (juce::Colour (0x77ffffff)); g.drawEllipse (cx - br, cy - br, br * 2.f, br * 2.f, 1.2f);
         juce::Path p; p.addRoundedRectangle (-2.f, -br + 3.f, 4.f, br * 0.5f, 2.f);
         g.setColour (juce::Colours::white); g.fillPath (p, juce::AffineTransform::rotation (ang).translated (cx, cy));
     }

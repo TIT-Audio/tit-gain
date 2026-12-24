@@ -69,7 +69,7 @@ void TitGainEditor::resized()
     panelBal = top.removeFromLeft (190); top.removeFromLeft (8);
     panelOpt = top;
     auto place = [] (Knob& k, juce::Rectangle<int> b) { k.l.setBounds (b.removeFromTop (20)); k.s.setBounds (b); };
-    place (gain, panelGain.reduced (14, 6).withTrimmedTop (16)); place (bal, panelBal.reduced (10, 6).withTrimmedTop (16));
+    place (gain, panelGain.reduced (14, 6).withTrimmedTop (6)); place (bal, panelBal.reduced (10, 6).withTrimmedTop (6));
     auto o = panelOpt.reduced (14, 6); o.removeFromTop (22);
     const int h = (o.getHeight() - 24) / 4;
     auto row = o.removeFromTop (h); invL.setBounds (row.removeFromLeft (row.getWidth() / 2 - 4)); row.removeFromLeft (8); invR.setBounds (row);
@@ -128,5 +128,5 @@ void TitGainEditor::paintContent (juce::Graphics& g)
             g.drawText (vals[i] <= -59.9f ? juce::String ("-inf dB") : juce::String (vals[i], 1) + " dB", (int) (r.getRight() + 6.f), (int) y, 78, (int) rowH, juce::Justification::centredRight);
         }
     }
-    box (panelGain, "GAIN"); box (panelBal, "BALANCE"); box (panelOpt, "PHASE / ROUTING"); box (panelListen, "LISTEN (monitor only)", juce::Colours::white);
+    box (panelGain, ""); box (panelBal, ""); box (panelOpt, "PHASE / ROUTING", juce::Colours::white); box (panelListen, "LISTEN (monitor only)", juce::Colours::white);
 }
