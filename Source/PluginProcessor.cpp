@@ -58,6 +58,7 @@ void TitGainProcessor::processBlock (juce::AudioBuffer<float>& b, juce::MidiBuff
 {
     juce::ScopedNoDenormals nd;
     const int n = b.getNumSamples(), nc = juce::jmin (2, b.getNumChannels()); if (nc < 1 || n < 1) return;
+    inPeak = b.getMagnitude (0, n);   // pico de entrada (solo mide, no toca la senal)
     const auto p = currentParams();
     const float tg = titgain::gainToLin (p.gainDb); float tgl, tgr; titgain::balanceGains (p.balance, tgl, tgr);
     if (first) { sg = tg; sgl = tgl; sgr = tgr; first = false; }
@@ -69,6 +70,7 @@ void TitGainProcessor::processBlock (juce::AudioBuffer<float>& b, juce::MidiBuff
         if (r != nullptr) titgain::frame (l[i], r[i], p, sgl, sgr, sg);
         else { float a = p.invL ? -l[i] : l[i]; l[i] = a * sg; }   // canal mono: solo invertir fase y ganancia
     }
+    outPeak = b.getMagnitude (0, n);
 }
 
 juce::AudioProcessorEditor* TitGainProcessor::createEditor() { return new TitGainEditor (*this); }

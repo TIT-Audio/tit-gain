@@ -27,6 +27,7 @@ public:
 
     juce::AudioProcessorValueTreeState apvts;
     static juce::AudioProcessorValueTreeState::ParameterLayout layout();
+    std::atomic<float> inPeak { 0.f }, outPeak { 0.f };   // medidores de pico (lineal), de entrada y de salida
 private:
     titgain::Params currentParams() const;
     double fs = 48000.0; bool first = true; float sg = 1.f, sgl = 1.f, sgr = 1.f;   // ganancias suavizadas
