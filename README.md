@@ -10,7 +10,7 @@ A free, open-source gain utility plugin (VST3 on Windows, Mac and Linux, AU on M
 | **Ø L / Ø R** | Phase invert for each channel. / Inversión de fase de cada canal. |
 | **SWAP L/R** | Swaps the two channels. / Intercambia los dos canales. |
 | **MONO** | Sums both channels to mono. / Suma los dos canales en mono. |
-| **LISTEN: MID / SIDE / L / R** | Monitor only: hear just the mid (L+R), the side (L−R), the left or the right channel. One at a time; click the lit one to turn it off. It always starts off when a project is opened, but turn it off before you bounce. / Solo para escuchar: oír solo el centro (L+R), el lateral (L−R), el canal izquierdo o el derecho. Uno a la vez; pulsa el encendido para apagarlo. Siempre arranca apagado al abrir un proyecto, pero apágalo antes de exportar. |
+| **LISTEN: MID / SIDE / L / R** | Monitor only: hear just the mid (L+R), the side (L−R), the left or the right channel. One at a time; click the lit one to turn it off. It is saved with the project like any other control, so turn it off before you bounce. / Solo para escuchar: oír solo el centro (L+R), el lateral (L−R), el canal izquierdo o el derecho. Uno a la vez; pulsa el encendido para apagarlo. Se guarda con el proyecto como cualquier otro mando, así que apágalo antes de exportar. |
 
 Processing order / Orden de proceso: phase invert → swap → mono → balance → gain → listen.
 
