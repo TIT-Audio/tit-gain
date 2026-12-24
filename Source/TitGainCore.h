@@ -28,6 +28,13 @@ inline void balanceGains (float balancePct, float& gl, float& gr)
     gl = b > 0.f ? 1.f - b : 1.f; gr = b < 0.f ? 1.f + b : 1.f;
 }
 
+// suavizado hacia el valor objetivo; al llegar muy cerca se pega EXACTO al objetivo, asi con todo en neutro la ganancia es exactamente 1
+inline void approach (float& s, float target, float k)
+{
+    const float n = s + (target - s) * k;
+    s = (n == s || std::abs (target - n) < 1.0e-6f) ? target : n;   // si el paso ya no cabe en un float, se pega al objetivo
+}
+
 // procesa un par de muestras con las ganancias ya suavizadas (gl, gr = balance; g = ganancia)
 inline void frame (float& L, float& R, const Params& p, float gl, float gr, float g)
 {

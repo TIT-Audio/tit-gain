@@ -13,6 +13,8 @@ A free, open-source gain utility plugin (VST3 on Windows, Mac and Linux, AU on M
 
 Processing order / Orden de proceso: phase invert → swap → mono → balance → gain → listen.
 
+Fully transparent: linear, no colour, no saturation, no filtering. With everything at neutral (0 dB, balance 0, switches off, Listen off) the signal comes out bit-for-bit identical, also after moving the controls and putting them back. / Totalmente transparente: lineal, sin color, sin saturación y sin filtros. Con todo en neutro (0 dB, balance 0, interruptores apagados y Listen apagado) la señal sale idéntica bit a bit, también después de mover los mandos y devolverlos.
+
 The window can be resized and the background is never stretched. / La ventana se puede redimensionar y el fondo nunca se deforma.
 
 Free and open source (AGPLv3). Tested on Windows only; the Mac and Linux builds come from GitHub and are untested. / Gratis y de código abierto (AGPLv3). Probado solo en Windows; los builds de Mac y Linux salen de GitHub y no están probados.

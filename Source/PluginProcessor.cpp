@@ -65,7 +65,7 @@ void TitGainProcessor::processBlock (juce::AudioBuffer<float>& b, juce::MidiBuff
     float* l = b.getWritePointer (0); float* r = nc > 1 ? b.getWritePointer (1) : nullptr;
     for (int i = 0; i < n; ++i)
     {
-        sg += (tg - sg) * k; sgl += (tgl - sgl) * k; sgr += (tgr - sgr) * k;
+        titgain::approach (sg, tg, k); titgain::approach (sgl, tgl, k); titgain::approach (sgr, tgr, k);
         if (r != nullptr) titgain::frame (l[i], r[i], p, sgl, sgr, sg);
         else { float a = p.invL ? -l[i] : l[i]; l[i] = a * sg; }   // canal mono: solo invertir fase y ganancia
     }
