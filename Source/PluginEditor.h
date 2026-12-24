@@ -24,12 +24,13 @@ public:
     void drawButtonBackground (juce::Graphics& g, juce::Button& b, const juce::Colour&, bool over, bool down) override
     {
         auto r = b.getLocalBounds().toFloat().reduced (1.f); const bool on = b.getToggleState();
-        g.setColour (on ? juce::Colour (0xffff2fb0) : juce::Colour (0xcc101016)); g.fillRoundedRectangle (r, 7.f);
+        const bool clear = (bool) b.getProperties().getWithDefault ("clear", false);   // botones transparentes: sin relleno oscuro cuando estan apagados
+        g.setColour (on ? juce::Colour (0xffff2fb0) : clear ? juce::Colour (0x18000000) : juce::Colour (0xcc101016)); g.fillRoundedRectangle (r, 7.f);
         g.setColour (on ? juce::Colour (0xffff7ac0) : juce::Colour (down ? 0xffffffff : over ? 0xaaffffff : 0x77ffffff)); g.drawRoundedRectangle (r.reduced (0.5f), 7.f, 1.3f);
     }
 };
 
-class TitGainEditor : public juce::AudioProcessorEditor, private juce::Timer
+class TitGainEditor : public juce::AudioProcessorEditor
 {
 public:
     explicit TitGainEditor (TitGainProcessor&);
@@ -41,9 +42,7 @@ private:
     // el fondo se dibuja aparte, cubriendo toda la ventana, asi que ni se mueve ni se deforma
     struct Content : juce::Component { std::function<void (juce::Graphics&)> onPaint; void paint (juce::Graphics& g) override { if (onPaint) onPaint (g); } } content;
     void paintContent (juce::Graphics&);
-    void timerCallback() override;
     juce::Image bgScaled;   // fondo ya escalado al tamano de la ventana: se rehace solo al redimensionar
-    float inShown = -60.f, outShown = -60.f; juce::Rectangle<int> meterArea;
     struct Knob { juce::Slider s; juce::Label l; std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> a; };
     void addKnob (Knob&, const char* id, const char* text);
     void addToggle (juce::TextButton&, const char* id, std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment>&);

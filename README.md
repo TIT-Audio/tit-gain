@@ -4,7 +4,6 @@ A free, open-source gain utility plugin (VST3 on Windows, Mac and Linux, AU on M
 
 | Control | What it does / Qué hace |
 |---|---|
-| **IN / OUT meters** | Peak level before and after the gain, to set levels around another plugin. They only measure. / Nivel de pico antes y después de la ganancia, para ajustar niveles alrededor de otro plugin. Solo miden. |
 | **GAIN** | −∞ (−96 dB) to +24 dB. Click the value box and type it: `+5.23`, `-6.44`, `5,23` or `-inf`, then Enter. Double-click the knob for 0 dB. / De −∞ (−96 dB) a +24 dB. Haz clic en el cuadro del valor y escribe: `+5.23`, `-6.44`, `5,23` o `-inf`, y Intro. Doble clic en el mando para 0 dB. |
 | **BALANCE** | −100 % (only left) to +100 % (only right). It lowers the opposite channel, 0 % changes nothing. You can type `-30`, `l30` or `r10`. / De −100 % (solo izquierda) a +100 % (solo derecha). Baja el canal contrario; en 0 % no cambia nada. Se puede escribir `-30`, `l30` o `r10`. |
 | **Ø L / Ø R** | Phase invert for each channel. / Inversión de fase de cada canal. |
